@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+  <title>Looma</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="panel">
+    <header class="bar">
+      <span id="dot" class="dot" title="Listening status"></span>
+      <button id="listen" class="chip">Listen</button>
+      <button id="auto" class="chip">Auto</button>
+      <select id="provider" class="chip" title="Answer engine"></select>
+      <span id="latency" class="muted"></span>
+      <span class="spacer"></span>
+      <span id="shield" class="muted"></span>
+      <button id="close" class="chip icon" title="Hide">✕</button>
+    </header>
+
+    <div id="notices"></div>
+
+    <section id="live" class="live">
+      <div id="lines"></div>
+      <div id="interim" class="interim"></div>
+    </section>
+
+    <section id="answers" class="answers">
+      <div id="empty" class="empty">
+        <p>Questions from the other person are answered here automatically.</p>
+        <p id="keys" class="muted small"></p>
+      </div>
+    </section>
+
+    <form id="askForm" class="ask">
+      <input id="askInput" placeholder="Type a question and press Enter…" autocomplete="off">
+      <button type="button" id="now" class="chip" title="Answer what they just said">Answer now</button>
+    </form>
+  </div>
+  <script src="markdown.js"></script>
+  <script src="capture.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

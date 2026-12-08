@@ -1,0 +1,8 @@
+config.json
+context/
+dist/
+.env
+*.log
+models/
+myenv/
+node_modules/

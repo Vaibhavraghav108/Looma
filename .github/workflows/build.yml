@@ -1,0 +1,38 @@
+name: Build installers
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            cmd: npx electron-builder --win --publish never
+            out: dist/*.exe
+          - os: macos-latest          # Apple silicon (M1/M2/M3/M4)
+            cmd: npx electron-builder --mac --arm64 --publish never
+            out: dist/*.dmg
+          - os: macos-13              # Intel Macs (the native speech engine is per-architecture)
+            cmd: npx electron-builder --mac --x64 --publish never
+            out: dist/*.dmg
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'   # unsigned build (no Apple/Windows certificate)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: ${{ matrix.cmd }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: looma-${{ matrix.os }}
+          path: ${{ matrix.out }}

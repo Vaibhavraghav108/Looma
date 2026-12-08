@@ -1,0 +1,70 @@
+{
+  "name": "looma",
+  "version": "0.1.0",
+  "description": "Real-time meeting copilot overlay: live transcript + instant answers via Claude CLI / Codex CLI / Claude API",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron --ozone-platform=x11 .",
+    "test": "node --test test/*.test.js",
+    "models": "node scripts/download-models.js",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "sherpa-onnx-node": "^2.0.3",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.looma.overlay",
+    "productName": "Looma",
+    "files": [
+      "src/**",
+      "renderer/**",
+      "scripts/ctl.js",
+      "config.example.json",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/sherpa-onnx-*/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Looma transcribes the call audio to answer questions.",
+        "LSUIElement": true
+      }
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "executableArgs": [
+        "--ozone-platform=x11"
+      ]
+    }
+  }
+}

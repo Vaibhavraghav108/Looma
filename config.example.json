@@ -1,0 +1,30 @@
+{
+  "provider": "claude-cli",
+  "autoAnswer": true,
+  "stt": {
+    "engine": "local"
+  },
+  "audio": {
+    "captureSystem": true,
+    "captureMic": false
+  },
+  "providers": {
+    "claude-cli": {
+      "model": ""
+    },
+    "codex-cli": {
+      "model": "",
+      "reasoningEffort": "low"
+    },
+    "claude-api": {
+      "model": "claude-opus-5-5",
+      "effort": "low"
+    }
+  },
+  "context": {
+    "role": "Software engineer, 3 years experience, interviewing for a backend role",
+    "resumeFile": "context/resume.md",
+    "jobFile": "context/job.md",
+    "notesFile": ""
+  }
+}
